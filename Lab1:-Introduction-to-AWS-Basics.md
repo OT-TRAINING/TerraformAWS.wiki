@@ -20,4 +20,5 @@
 #### Create a VPC network with the name {YOUR_TEAM_NAME}-vpc
 
 <p> We will first try to acheive the task through AWS Managment Console. Now, Let us create a VPC first. In the console navigate the service VPC. This will open VPC dashboard, after that click on  "your VPC". On the right side "create VPC" option available click on that. It's a time to create VPC, choose the name of VPC, CIDR block, tenancy and tags.</p>
+![](https://github.com/OT-TRAINING/TerraformAWS/blob/images/images/vpc-service.jpg)
 
