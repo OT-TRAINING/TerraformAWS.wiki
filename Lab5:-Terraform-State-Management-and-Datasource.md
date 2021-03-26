@@ -43,4 +43,15 @@ change the arn's and bucket path in the policy.
 
 Create a resource for Instance Creation and Plan, apply it by using Terraform. Make sure you use default VPC for the Instance Creation.
 
- 
+Now Let us create tf file which will create ec2 instance in AWS with default VPC. 
+
+Configure Terraform Backend to save state file on your team AWS Bucket.
+
+Use the resource s3 backend to save the state file in s3
+
+Instead of passing the default VPC id to the EC2 Instance Creation Resource, fetch the default VPC id by using Data Source.
+
+Use a resource to get default VPC ID and pass it to ec2 Instance. 
+
+Create an output for default VPC as well by using Data Source in Terraform.
+Use a output variable to print the value of default VPC.
