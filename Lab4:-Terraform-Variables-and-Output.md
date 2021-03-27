@@ -27,7 +27,20 @@ After creating the files, we have to copy the below mentioned code in required f
 
 In variable.tf
 ```
-some code here
+variable "resource_name" {
+    type = string
+    description = "The name of resources"
+    default = "{YOUR_TEAM_NAME}"
+}
+variable "instance_type" {
+    type = string
+    default = "t2.micro"
+    description = "The instace type"
+}
+variable "zone_name" {
+    type = string
+    description = "Please specify the region where you want to provision your resources"
+}
 ```
 **Please create the other 2 variables (machine_name and metadata) with reference of above examples.** 
 
@@ -39,7 +52,7 @@ Yes, You are thinking right!! Now we have to create "terraform.tfvars" file and 
 
 **In terraform.tfvars**
 ```
-some code here
+zone_name = "us-west-2"
 ```
 In terraform.tfvars file we store secret code that we want as variable but do not want on VCS.
 
@@ -47,7 +60,29 @@ As we have created variables then we need to call them as well in our "main.tf" 
 
 **In main.tf**
 ```
-Some code here
+#Provider
+provider "aws" {  
+  region     = var.zone_name
+  access_key = var.aws_access_key                  
+  secret_key = var.aws_secret_key  
+}
+
+#VPC Creation 
+resource "aws_vpc" "my_vpc" {
+  cidr_block = var.vpc_cidr
+
+  tags = {
+    Name = "${var.resource_name}-vpc"
+  }
+}
+#Instance Creation
+resource "aws_instance" "web-instance" {
+  ami           = var.ami # us-west-2
+  instance_type = var.instance_type
+  tags = {
+    "name" = "web-server"
+  }
+}
 ```
 
 **Please make the required updates on main.tf file as well.**
@@ -82,11 +117,13 @@ terraform apply --auto-approve myplan
 
 After running PLAN command you will see that values of variables getting used on your console.
 
-Images here (terraform plan images here)
+![](https://github.com/OT-TRAINING/TerraformAWS/blob/main/images-ss/lab4_pic1.png)
+![](https://github.com/OT-TRAINING/TerraformAWS/blob/main/images-ss/lab4_pic2.png)
+![](https://github.com/OT-TRAINING/TerraformAWS/blob/main/images-ss/lab4_pic3.png)
 
 Apply command will deploy the code on AWS with the name mentioned in variables
 
-Images here (terraform apply images here)
+![](https://github.com/OT-TRAINING/TerraformAWS/blob/main/images-ss/lab4_pic4.png)
 
 **That was all about variables**
 
@@ -97,10 +134,12 @@ For the output we need to create output.tf file
 **In output.tf file**
 
 ```
-output.tf code here
+output "instance-dns" {
+  value = aws_instance.web-instance.public_dns
+}
 ```
 
-**Please create the other 2 outputs (instance_id and network_interface.0.network_ip) with reference of above examples.**
+**Please create the other 2 outputs (instance_id and vpc_id) with reference of above examples.**
 
 Now we are good to apply the changes again
 
@@ -132,11 +171,11 @@ As everything got created successfully now we can use OUTPUT command of terrafor
 terraform output
 ```
 
-Output image here
+![](https://github.com/OT-TRAINING/TerraformAWS/blob/main/images-ss/lab4_pic5.png)
 
 You can also see the same on stdout after running "terraform apply" command as well.
 
-Output image 2 here
+![](https://github.com/OT-TRAINING/TerraformAWS/blob/main/images-ss/lab4_pic6.png)
 
 ### Create a resource for network and pass the network id as reference to subnetwork resource.
 
@@ -147,7 +186,16 @@ So now terraform referencing comes into the picture.
 Please add below code in main.tf and add the value at the place of NETWORK where as of now {FILL_HERE} is mentioned 
 
 ```
-subnet terraform code here
+#Subnet creation
+resource "aws_subnet" "my_subnet" {
+  vpc_id            = {FILL_HERE}      // We need to call the ID of vpc here. (aws_vpc.my_vpc.id)
+  cidr_block        = var.subnet_cidr
+  availability_zone = "us-west-2a"
+
+  tags = {
+    Name = "${var.resource_name}-subnetwork"
+  }
+}
 ```
 
 Now you see!! This is how much easy it is to use terraform reference as well.
