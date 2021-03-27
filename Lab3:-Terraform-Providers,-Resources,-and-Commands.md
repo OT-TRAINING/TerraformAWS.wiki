@@ -29,7 +29,7 @@ First Let's create one file with name "main.tf" and enter the below code in the 
 #Provider
 provider "aws" {
   region     = "us-west-2"
-  access_key = "value"                     # This is not best practices.
+  access_key = "value"                     # This is not best practice.
   secret_key = "value"                     # This is not best practice.   
 }
 
@@ -66,8 +66,8 @@ In this section we will be mentioning the provider name which we will be using a
 #Provider
 provider "aws" {
   region     = "us-west-2"  #
-  access_key = "AKIAWUUTO5F2LTM53NBU"                     # This is not best practices.
-  secret_key = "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" # This is not best practice.   
+  access_key = "value"                     # This is not best practices.
+  secret_key = "value"                     # This is not best practice.   
 }
 ```
 
