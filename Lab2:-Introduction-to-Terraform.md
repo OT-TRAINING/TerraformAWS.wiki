@@ -80,37 +80,59 @@ resource "aws_instance" "main" {
 
 ## Now we need to initialise the terraform code and see what all things have been changed.
 
-<p> For that we run the command terraform init.</p>
+```
+terraform init
+
+```
+
 Image1
 
 ## Make sure the indentation of HCL Language is fine.
-<p> For that terraform fmt command will be used </p>
+
+```
+terraform fmt
+
+```
 Image2
 
 ## Make sure that we are not having syntax error in tf code.
-<p> For that we will use terraform validate </p>
+``` 
+terraform validate
+```
 Image3
 
-Plan the infrastructure by using Terraform.
+## Plan the infrastructure by using Terraform.
 
-<p>Run terraform plan to check what resources will be created.</p>
+```
+terraform plan
+
+```
+ 
 Image4
 Image5
 
 ## Create the infrastructure using Terraform.
+```
+ terraform apply
 
-<p> Run terraform apply to create infrastructure </p>
+```
 Image6
 Image7
 
 ## Check what all resources have created in human readable format.
-
+```
 terraform show
+
+```
 Image8
 
 ## Also see all the values assigned to these resources.
+```
 
-##Add another block of code for SG.
+```
+Image9
+
+## Add another block of code for SG.
 
 ```
 provider "aws" {
@@ -196,9 +218,20 @@ resource "aws_security_group" "main" {
 
 
 ## Plan the new changes and observe what exactly is getting changed.
- terraform plan
+``` 
+terraform plan
+```
 ## Update the new changes by using Terraform.
-   terraform apply
-Now try to remove ec2 from the console and notice what will happen in terraform.
-Update the tfstate file without running apply command of terraform.
-Destroy the complete infrastructure.
+```
+terraform apply
+```
+## Now try to remove ec2 from the console and notice what will happen in terraform.
+Image
+## Update the tfstate file without running apply command of terraform.
+```
+terraform refresh
+```
+## Destroy the complete infrastructure.
+```
+terraform destroy
+```
