@@ -1,4 +1,38 @@
- In this lab we will be covering below points:
-    Download and install terraform on your system, the version should be 0.12
-    Verify the version by terraform cli
-    Fork the repository in your system and create 2 Jenkins pipeline for creation and deletion of a single VM.
+First we need to create one file where we will keep all code provided by team.
+
+In this task we need to create a tf file and push it to repository
+
+
+Now we need to initialise the terraform code and see what all things have been changed.
+
+For that we run the command terraform init.
+Image1
+
+Make sure the indentation of HCL Language is fine.
+For that terraform fmt command will be used
+Image2
+
+Make sure that we are not having syntax error in tf code.
+For that we will use terraform validate
+Image3
+
+Plan the infrastructure by using Terraform.
+
+Run terraform plan to check what resources will be created.
+Image4
+Image5
+
+Create the infrastructure using Terraform.
+
+Run terraform apply to create infrastructure
+Image6
+Image7
+
+Check what all resources have created in human readble format.
+Also see all the values assigned to these resources.
+Add another block of code for SG.
+Plan the new changes and observe what exactly is getting changed.
+Update the new changes by using Terraform.
+Now try to remove ec2 from the console and notice what will happen in terraform.
+Update the tfstate file without running apply command of terraform.
+Destroy the complete infrastructure.
