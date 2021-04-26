@@ -20,6 +20,8 @@
 ### Step 1: First we need to create one file where we will keep all code provided by team.
 
 <p> In this task we need to create a tf file and push it to repository <p>
+
+```
 provider "aws" {
   region = "us-east-2"
 }
@@ -74,38 +76,129 @@ resource "aws_instance" "main" {
     Name = "${var.resource_name}-instance"
   }
 }
-
+```
 
 ## Now we need to initialise the terraform code and see what all things have been changed.
 
-For that we run the command terraform init.
+<p> For that we run the command terraform init.</p>
 Image1
 
-Make sure the indentation of HCL Language is fine.
-For that terraform fmt command will be used
+## Make sure the indentation of HCL Language is fine.
+<p> For that terraform fmt command will be used </p>
 Image2
 
-Make sure that we are not having syntax error in tf code.
-For that we will use terraform validate
+## Make sure that we are not having syntax error in tf code.
+<p> For that we will use terraform validate </p>
 Image3
 
 Plan the infrastructure by using Terraform.
 
-Run terraform plan to check what resources will be created.
+<p>Run terraform plan to check what resources will be created.</p>
 Image4
 Image5
 
-Create the infrastructure using Terraform.
+## Create the infrastructure using Terraform.
 
-Run terraform apply to create infrastructure
+<p> Run terraform apply to create infrastructure </p>
 Image6
 Image7
 
-Check what all resources have created in human readble format.
-Also see all the values assigned to these resources.
-Add another block of code for SG.
-Plan the new changes and observe what exactly is getting changed.
-Update the new changes by using Terraform.
+## Check what all resources have created in human readable format.
+
+terraform show
+Image8
+
+## Also see all the values assigned to these resources.
+
+##Add another block of code for SG.
+
+```
+provider "aws" {
+  region = "us-east-2"
+}
+
+
+variable "resource_name" {
+  default = "test"
+}
+
+#  create VPC
+resource "aws_vpc" "main" {
+  cidr_block       = "10.0.0.0/16"
+  instance_tenancy = "default"
+  tags = {
+    Name = var.resource_name
+  }
+}
+
+# create public subnet
+resource "aws_subnet" "main" {
+  vpc_id                  = aws_vpc.main.id
+  cidr_block              = "10.0.1.0/24"
+  map_public_ip_on_launch = true
+  tags = {
+    Name = "${var.resource_name}-subnet"
+  }
+}
+
+# for ami
+data "aws_ami" "ubuntu" {
+  most_recent = true
+
+  filter {
+    name   = "name"
+    values = ["ubuntu/images/hvm-ssd/ubuntu-focal-20.04-amd64-server-*"]
+  }
+
+  filter {
+    name   = "virtualization-type"
+    values = ["hvm"]
+  }
+  owners = ["099720109477"] # Canonical
+}
+
+# create ec-2
+resource "aws_instance" "main" {
+  ami           = data.aws_ami.ubuntu.id
+  instance_type = "t2.micro"
+  subnet_id     = aws_subnet.main.id
+  vpc_security_group_ids = [aws_security_group.main.id]
+  tags = {
+    Name = "${var.resource_name}-instance"
+  }
+}
+    # Create the Security Group
+resource "aws_security_group" "main" {
+  vpc_id = aws_vpc.main.id
+  name   = "main Security Group"
+
+  # allow ingress of port 22
+  ingress {
+    cidr_blocks = ["0.0.0.0/0"]
+    from_port   = 22
+    to_port     = 22
+    protocol    = "tcp"
+  }
+
+  # allow egress of all ports
+  egress {
+    from_port   = 0
+    to_port     = 0
+    protocol    = "-1"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+  tags = {
+    Name = "${var.resource_name}-SG"
+  }
+}
+
+```
+
+
+## Plan the new changes and observe what exactly is getting changed.
+ terraform plan
+## Update the new changes by using Terraform.
+   terraform apply
 Now try to remove ec2 from the console and notice what will happen in terraform.
 Update the tfstate file without running apply command of terraform.
 Destroy the complete infrastructure.
