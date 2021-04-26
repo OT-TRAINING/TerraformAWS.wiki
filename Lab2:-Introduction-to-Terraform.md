@@ -1,4 +1,27 @@
-<p> First we need to create one file where we will keep all code provided by team. </p>
+# Terraform Commands
+    - First we need to create one file where we will keep all code provided by team.
+    - Now we need to initialize the terraform code and see what all things have been changed.
+    - Make sure the indentation of HCL Language is fine.
+    - Make sure that we are not having syntax error in tf code.
+    - Plan the infrastructure by using Terraform.
+    - Create the infrastructure using Terraform.
+    - Check what all resources have created in human readble format.
+    - Also see all the values assigned to these resources.
+    - Add another block of code for SG.
+    - Plan the new changes and observe what exactly is getting changed.
+    - Update the new changes by using Terraform.
+    - Now try to remove ec2 from the console and notice what will happen in terraform.
+    - Update the tfstate file without running apply command of terraform.
+    - Destroy the complete infrastructure.
+
+
+## Let's Start
+
+### Step 1: First we need to create one file where we will keep all code provided by team.
+
+<p> 
+
+**Note:- This is important.**
 
 In this task we need to create a tf file and push it to repository
 
