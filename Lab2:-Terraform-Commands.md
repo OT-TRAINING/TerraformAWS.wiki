@@ -69,6 +69,7 @@ data "aws_ami" "ubuntu" {
 # create ec-2
 resource "aws_instance" "main" {
   ami           = data.aws_ami.ubuntu.id
+  count         = 2
   instance_type = "t2.micro"
   subnet_id     = aws_subnet.main.id
   #  vpc_security_group_ids = [aws_security_group.main.id]
@@ -182,6 +183,7 @@ data "aws_ami" "ubuntu" {
 # create ec-2
 resource "aws_instance" "main" {
   ami           = data.aws_ami.ubuntu.id
+  count         = 2
   instance_type = "t2.micro"
   subnet_id     = aws_subnet.main.id
   vpc_security_group_ids = [aws_security_group.main.id]
