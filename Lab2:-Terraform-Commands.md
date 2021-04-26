@@ -118,20 +118,21 @@ terraform plan
 
 ```
 ![](https://github.com/OT-TRAINING/TerraformAWS/blob/lab2/lab01/image7.jpg)
-![](https://github.com/OT-TRAINING/TerraformAWS/blob/lab2/lab01/image8.jpg)
+
 
 ## Check what all resources have created in human readable format.
 ```
 terraform show
 
 ```
-Image8
+![](https://github.com/OT-TRAINING/TerraformAWS/blob/lab2/lab01/image8.jpg)
 
 ## Also see all the values assigned to these resources.
 ```
+terraform state list
 
 ```
-
+**Note:- Explore other option as well**
 
 ## Add another block of code for SG.
 
