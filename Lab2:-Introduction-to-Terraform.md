@@ -19,14 +19,64 @@
 
 ### Step 1: First we need to create one file where we will keep all code provided by team.
 
-<p> 
+<p> In this task we need to create a tf file and push it to repository <p>
+provider "aws" {
+  region = "us-east-2"
+}
 
-**Note:- This is important.**
 
-In this task we need to create a tf file and push it to repository
+variable "resource_name" {
+  default = "test"
+}
+
+#  create VPC
+resource "aws_vpc" "main" {
+  cidr_block       = "10.0.0.0/16"
+  instance_tenancy = "default"
+  tags = {
+    Name = var.resource_name
+  }
+}
+
+# create public subnet
+resource "aws_subnet" "main" {
+  vpc_id                  = aws_vpc.main.id
+  cidr_block              = "10.0.1.0/24"
+  map_public_ip_on_launch = true
+  tags = {
+    Name = "${var.resource_name}-subnet"
+  }
+}
+
+# for ami
+data "aws_ami" "ubuntu" {
+  most_recent = true
+
+  filter {
+    name   = "name"
+    values = ["ubuntu/images/hvm-ssd/ubuntu-focal-20.04-amd64-server-*"]
+  }
+
+  filter {
+    name   = "virtualization-type"
+    values = ["hvm"]
+  }
+  owners = ["099720109477"] # Canonical
+}
+
+# create ec-2
+resource "aws_instance" "main" {
+  ami           = data.aws_ami.ubuntu.id
+  instance_type = "t2.micro"
+  subnet_id     = aws_subnet.main.id
+  #  vpc_security_group_ids = [aws_security_group.main.id]
+  tags = {
+    Name = "${var.resource_name}-instance"
+  }
+}
 
 
-Now we need to initialise the terraform code and see what all things have been changed.
+## Now we need to initialise the terraform code and see what all things have been changed.
 
 For that we run the command terraform init.
 Image1
