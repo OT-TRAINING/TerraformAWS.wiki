@@ -131,7 +131,7 @@ Image8
 ```
 
 ```
-Image9
+
 
 ## Add another block of code for SG.
 
