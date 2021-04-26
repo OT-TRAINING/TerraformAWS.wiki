@@ -86,7 +86,7 @@ terraform init
 
 ```
 
-Image1
+![](https://github.com/OT-TRAINING/TerraformAWS/blob/lab2/lab01/image01.jpg)
 
 ## Make sure the indentation of HCL Language is fine.
 
@@ -94,13 +94,13 @@ Image1
 terraform fmt
 
 ```
-Image2
+![](https://github.com/OT-TRAINING/TerraformAWS/blob/lab2/lab01/image02.jpg)
 
 ## Make sure that we are not having syntax error in tf code.
 ``` 
 terraform validate
 ```
-Image3
+![](https://github.com/OT-TRAINING/TerraformAWS/blob/lab2/lab01/image3.jpg)
 
 ## Plan the infrastructure by using Terraform.
 
@@ -109,16 +109,16 @@ terraform plan
 
 ```
  
-Image4
-Image5
+![](https://github.com/OT-TRAINING/TerraformAWS/blob/lab2/lab01/image4.jpg)
+![](https://github.com/OT-TRAINING/TerraformAWS/blob/lab2/lab01/image5.jpg)
 
 ## Create the infrastructure using Terraform.
 ```
  terraform apply
 
 ```
-Image6
-Image7
+![](https://github.com/OT-TRAINING/TerraformAWS/blob/lab2/lab01/image7.jpg)
+![](https://github.com/OT-TRAINING/TerraformAWS/blob/lab2/lab01/image8.jpg)
 
 ## Check what all resources have created in human readable format.
 ```
@@ -228,7 +228,7 @@ terraform plan
 terraform apply
 ```
 ## Now try to remove ec2 from the console and notice what will happen in terraform.
-Image
+![](https://github.com/OT-TRAINING/TerraformAWS/blob/lab2/lab01/image10.jpg)
 ## Update the tfstate file without running apply command of terraform.
 ```
 terraform refresh
