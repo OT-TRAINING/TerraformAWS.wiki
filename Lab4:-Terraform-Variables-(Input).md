@@ -1,4 +1,4 @@
-# Terraform Variables and Output
+# Terraform Variables (Input)
 
 In this lab, we will try to make our code more generic to enhance re-usability. 
 
