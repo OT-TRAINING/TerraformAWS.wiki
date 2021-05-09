@@ -19,7 +19,7 @@ data "aws_vpc" "main" {
 ```
 resource "aws_subnet" "main" {
   vpc_id     = data.aws_vpc.main.id
-  cidr_block = "172.31.1.0/24"
+  cidr_block = "172.31.64.0/20"
 
   tags = {
     Name = "test"
