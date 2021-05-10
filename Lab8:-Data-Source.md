@@ -1,10 +1,10 @@
 ## Data Source
 
-<p>Lab: In this lab we will be working with Data Sources:<p/>
- <p> - First we need to fetch the required VPC that already exist in our AWS Account.<p/>
- <p> - Now use the ID of that VPC to create a Subnet.<p/>
- <p> - Now Manually create one AMI image where you have installed Nginx on it.<p/>
- <p> - Now create new Instance using TF where you have to make sure that you are using AMI created by you and it has to MOST Recent.<p/>
+Lab: In this lab we will be working with Data Sources:
+- First we need to fetch the required VPC that already exist in our AWS Account.<p/>
+- Now use the ID of that VPC to create a Subnet.<p/>
+- Now Manually create one AMI image where you have installed Nginx on it.<p/>
+- Now create new Instance using TF where you have to make sure that you are using AMI created by you and it has to MOST Recent.<p/>
 
 <p> To fetch the details of default VPC we will use data "aws_vpc".  <p/>
 
