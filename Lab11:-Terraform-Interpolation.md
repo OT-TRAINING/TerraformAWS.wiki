@@ -9,6 +9,8 @@ In this lab, we will try to understand and implement the different terraform loo
     - Create two different variables for network tags and after concat pass it to the Instance instance resource's tags attribute
 
 Create a resource to create 2 Instances using the count loop -
+
+```hcl
 provider "aws" {
   region = "us-east-2"
 }
@@ -31,7 +33,6 @@ resource "aws_instance" "ec2" {
     Name = "team_name-instance-${count.index}"
   }
 }
-
-
+```
 
 
